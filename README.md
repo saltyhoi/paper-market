@@ -7,6 +7,12 @@ Paper Market is a browser-based simulator for practicing trades in U.S. stocks, 
 - Place market or limit orders with quantities of up to six decimal places. Review positions, profit and loss, trade history, and open orders you can cancel.
 - Switch between English and Korean and browse market news.
 
+## Screenshots
+
+| Market dashboard | Candlestick chart |
+| --- | --- |
+| ![Paper Market dashboard showing the practice balance, watchlist, and market quotes](docs/dashboard.jpg) | ![Apple candlestick chart with price and volume data above the paper order ticket](docs/chart.jpg) |
+
 ## Run on macOS
 
 You’ll need Python 3.9 or later, a web browser, and an internet connection for market data. The app uses Python’s standard library, so there are no packages to install.
