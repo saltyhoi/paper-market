@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Market</title>
+<style>
+:root{color-scheme:dark;--bg:#101416;--panel:#171d20;--line:#303a3e;--muted:#a9b7bb;--accent:#a2ed80;--down:#ff9caa}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f1f5fa;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 48px}
+header,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{margin-bottom:24px}h1,h2,p{margin:0}h1{font-size:26px}h2{font-size:17px;margin-bottom:14px}
+.badge{color:var(--accent);border:1px solid #346458;border-radius:100px;padding:5px 12px;font-size:13px}small,.muted,label{color:var(--muted)}
+.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px;margin:16px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.summary strong{display:block;font-size:clamp(17px,3vw,26px);overflow-wrap:anywhere}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:#101826;border-radius:10px;padding:9px 12px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--accent);color:#0a2420;font-weight:750}.price{font-size:clamp(32px,5vw,48px);letter-spacing:-.03em}.up{color:#ff9caa}.down{color:var(--down)}canvas{width:100%;height:240px;display:block;margin:16px 0 4px}.order label{display:block;margin-top:16px}.order input{width:100%;margin:6px 0 12px}.actions{display:flex;gap:8px;margin-top:14px}.actions button{flex:1}.feedback{min-height:48px;margin-top:10px;color:var(--accent);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.scroll{overflow:auto}.empty{color:var(--muted)}footer{font-size:13px;color:var(--muted);margin-top:18px}
+.market{background:transparent}.market h2{font-size:24px;margin-bottom:2px}.market .row{margin-top:12px}.search{position:relative;display:flex;align-items:stretch;gap:8px;flex:1;max-width:520px}.search input{min-width:0;flex:1;background:var(--panel)}.search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:0 10px 22px #0007;padding:6px;max-height:340px;overflow:auto}.search-results button{display:flex;align-items:baseline;justify-content:space-between;gap:8px;border:0;background:transparent;width:100%;text-align:left}.search-results button:hover,.search-results button:focus-visible{background:var(--bg)}.search-results small{overflow-wrap:anywhere}.search-results p{padding:6px 10px;color:var(--muted)}.ticker-link{background:transparent;padding:0;color:var(--accent);border:0}.order h2{font-size:20px}.up{color:var(--accent)}
+.dashboard{grid-template-columns:1.65fr 1fr}.quote-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.quote-tile{display:grid;gap:3px;min-width:0;text-align:left;padding:10px;background:var(--bg)}.quote-tile small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dashboard-sort{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}.dashboard-sort select{padding:4px 8px;font-size:14px;max-width:100%}.quote-tile .metric{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 8px}.section-note{font-size:13px;margin-bottom:12px}.trends{margin-top:19px}.news-list{list-style:none;margin:0;padding:0}.news-list li+li{border-top:1px solid var(--line)}.news-list a{display:block;color:inherit;text-decoration:none;padding:10px 0;line-height:1.35}.news-list a:hover,.news-list a:focus-visible{color:var(--accent)}.news-list small{display:block;margin-top:4px}.dashboard p[role="status"]{font-size:14px}
+.favorite{font-size:20px;line-height:1;padding:7px 10px}.favorite[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}.watch-section{margin:16px 0}.watch-section td:last-child,.watch-section th:last-child{text-align:right}.chart-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 10px}.periods{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.periods button{padding:4px 10px;font-size:13px}.periods [aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}.market #chart{margin-bottom:0}.market #volume-chart{height:105px;margin:2px 0 0}.chart-readout{min-height:3em;display:block;font-variant-numeric:tabular-nums}.order-mode{display:flex;align-items:center;gap:8px;margin:12px 0}.order .order-mode label{margin:0}.order-mode select{flex:1}.limit-note{display:block;margin-top:12px}.limit-note[hidden]{display:none}.pending-section{margin:16px 0}.volume-line{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}.workspace{display:grid;grid-template-columns:188px minmax(0,1fr);gap:16px;align-items:start}.main-column{min-width:0}.discover{padding:14px;position:sticky;top:12px}.discover h2{margin-bottom:8px}.discover details{border-top:1px solid var(--line)}.discover summary{cursor:pointer;padding:8px 0}.category-tickers{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 8px}.category-tickers button{padding:3px 7px;font-size:13px}.category-tickers button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}#language{margin-left:auto}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.discover{position:static}.discover #categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:0 14px}}
+@media(max-width:420px){.quote-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{padding:15px}.summary{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Paper Market</h1>
+<form class="search" id="ticker-search" role="search">
+<input id="ticker-input" type="search" aria-label="Company name or US ticker" placeholder="Search Costco, NVIDIA, or a ticker" maxlength="80" aria-controls="ticker-results" autocomplete="off" spellcheck="false" required>
+<button type="submit" data-ko="검색">Search</button>
+<div class="search-results" id="ticker-results" hidden>
+<p id="ticker-feedback" role="status"></p>
+<div id="ticker-matches"></div>
+</div>
+</form>
+<span class="badge" data-ko="모의투자 · 미국 주식과 코인">Paper trading · US stocks and crypto</span>
+<button id="language" type="button" lang="ko" aria-label="한국어로 전환">한국어</button>
+</header>
+<div class="workspace">
+<aside class="card discover" aria-labelledby="discover-title">
+<h2 id="discover-title" data-ko="종목 둘러보기">Explore stocks</h2>
+<div id="categories"></div>
+</aside>
+<div class="main-column">
+<section class="card summary" aria-label="Account summary">
+<div><small data-ko="총자산">Account value</small><strong id="equity"></strong></div>
+<div><small data-ko="매수 가능 금액">Buying power</small><strong id="cash"></strong></div>
+<div><small data-ko="누적 손익">Total P&L</small><strong id="profit"></strong></div>
+</section>
+<section class="card watch-section" aria-labelledby="watch-title">
+<h2 id="watch-title" data-ko="관심종목">Watchlist</h2>
+<div class="scroll"><table>
+<thead><tr><th data-ko="티커">Symbol</th><th data-ko="가격">Price</th><th data-ko="등락률">Change</th><th data-ko="거래량">Volume</th><th data-ko="관심종목 관리">Watchlist</th></tr></thead>
+<tbody id="favorites"></tbody>
+</table></div>
+<p id="favorite-status" class="muted" role="status"></p>
+</section>
+<div class="grid dashboard">
+<section class="card" aria-label="Market dashboard">
+<h2 data-ko="주요 시세">Market overview</h2>
+<div class="dashboard-sort">
+<label for="market-sort" data-ko="정렬">Sort by</label>
+<select id="market-sort">
+<option value="default" data-ko="기본 순서">Default</option>
+<option value="gainers" data-ko="상승률 높은 순">Biggest gainers</option>
+<option value="losers" data-ko="하락률 높은 순">Biggest losers</option>
+<option value="volume" data-ko="거래량 많은 순">Highest volume</option>
+</select>
+</div>
+<div class="quote-grid" id="overview"></div>
+<p class="muted" id="overview-status" role="status">Loading market quotes…</p>
+<h2 class="trends" data-ko="코인">Crypto</h2>
+<p class="muted section-note" data-ko="미국 달러 기준 시세 · 24시간 거래량은 달러로 표시">USD prices · 24-hour trading volume in USD</p>
+<div class="quote-grid" id="crypto"></div>
+<p class="muted" id="crypto-status" role="status">Loading crypto quotes…</p>
+<h2 class="trends" data-ko="인기 종목">Trending now</h2>
+<p class="muted section-note" data-ko="야후 파이낸스 미국 인기 종목">Popular tickers on Yahoo Finance US</p>
+<div class="quote-grid" id="trending"></div>
+<p class="muted" id="trending-status" role="status">Loading trending tickers…</p>
+</section>
+<section class="card" aria-labelledby="news-heading">
+<h2 id="news-heading" data-ko="오늘의 증시 뉴스">Today's market news</h2>
+<p class="muted section-note" id="news-source" data-ko="CNBC 시장 뉴스 · 미국 동부시간">CNBC Markets · US Eastern time</p>
+<ul class="news-list" id="news"></ul>
+<p class="muted" id="news-status" role="status">Loading headlines…</p>
+</section>
+</div>
+<div class="grid">
+<section class="card market" id="stock-detail" aria-label="Selected stock">
+<div class="row"><small id="selected-ticker"></small><button class="favorite" id="favorite-toggle" type="button" aria-pressed="false" aria-label="Add to watchlist">☆</button></div>
+<h2 id="company"></h2>
+<div class="row"><strong id="price" class="price">—</strong><span id="change"></span></div>
+<div class="volume-line"><small id="asset-volume-label">Session volume (shares)</small><strong id="volume">—</strong></div>
+<div class="chart-controls">
+<div class="periods" id="periods" role="group" aria-label="Chart period">
+<button type="button" data-period="1d" data-ko="1일" aria-pressed="false">1D</button>
+<button type="button" data-period="1w" data-ko="1주" aria-pressed="false">1W</button>
+<button type="button" data-period="1mo" data-ko="1개월" aria-pressed="true">1M</button>
+<button type="button" data-period="1y" data-ko="1년" aria-pressed="false">1Y</button>
+</div>
+<div class="periods" id="chart-style" role="group" aria-label="Chart type">
+<button type="button" data-style="line" data-ko="선 그래프" aria-pressed="true">Line</button>
+<button type="button" data-style="candles" data-ko="캔들" aria-pressed="false">Candles</button>
+</div>
+</div>
+<small id="chart-status" role="status"></small>
+<small id="chart-readout" class="chart-readout"></small>
+<canvas id="chart" role="img" tabindex="0" aria-label="Price history" aria-describedby="chart-readout"></canvas>
+<small id="chart-volume-label">Trading volume (shares)</small>
+<canvas id="volume-chart" role="img" aria-label="Trading volume bar chart aligned with price history"></canvas>
+<div class="row"><small id="quote-time"></small><button id="refresh" data-ko="시세 새로고침">Refresh quotes</button></div>
+</section>
+<section class="card order">
+<h2 id="order-title">Order ticket</h2><p class="muted" id="position"></p>
+<div class="order-mode">
+<label for="order-type" data-ko="주문 유형">Order type</label>
+<select id="order-type">
+<option value="market" data-ko="시장가">Market</option>
+<option value="limit" data-ko="지정가">Limit</option>
+</select>
+</div>
+<label id="quantity-label" for="quantity">Quantity (shares)</label><input id="quantity" type="number" min="0.000001" step="0.000001" value="1" inputmode="decimal">
+<div id="limit-fields" hidden>
+<label for="limit-price" data-ko="지정 가격 (USD)">Limit price (USD)</label>
+<input id="limit-price" type="number" inputmode="decimal" step="0.000001" min="0.000001">
+</div>
+<div class="row"><small data-ko="예상 주문 금액">Estimated order value</small><strong id="total"></strong></div>
+<small class="limit-note" id="limit-note" hidden data-ko="매수는 지정가 이하, 매도는 지정가 이상에서 체결됩니다.">Buys fill at or below the limit. Sells fill at or above it.</small>
+<div class="actions"><button class="primary" id="buy" data-ko="매수">Buy</button><button id="sell" data-ko="매도">Sell</button></div>
+<p id="feedback" class="feedback" role="status"></p>
+</section>
+</div>
+<section class="card pending-section" aria-labelledby="pending-title">
+<h2 id="pending-title" data-ko="대기 주문">Open orders</h2>
+<p class="muted section-note" data-ko="서버가 실행 중이면 탭을 닫아도 약 1분마다 시세를 확인합니다. Mac에서 직접 실행 중이라면 Mac이 깨어 있어야 합니다.">The server checks quotes about once a minute, even with this tab closed. When running the server on your Mac, keep the Mac awake.</p>
+<div class="scroll"><table>
+<thead><tr><th data-ko="티커">Symbol</th><th data-ko="방향">Side</th><th data-ko="수량">Quantity</th><th data-ko="지정가">Limit</th><th data-ko="주문 시각">Placed</th><th data-ko="관리">Manage</th></tr></thead>
+<tbody id="pending"></tbody>
+</table></div>
+<p class="muted" id="order-status" role="status"></p>
+</section>
+<div class="grid">
+<section class="card"><h2 data-ko="보유 종목">Positions</h2><div class="scroll"><table><thead><tr><th data-ko="티커">Symbol</th><th data-ko="수량">Shares</th><th data-ko="평균 매수가">Average cost</th><th data-ko="평가 손익">Unrealized P&L</th></tr></thead><tbody id="holdings"></tbody></table></div></section>
+<section class="card"><h2 data-ko="거래 내역">Trade history</h2><div class="scroll"><table><thead><tr><th data-ko="시간">Time</th><th data-ko="티커">Symbol</th><th data-ko="주문">Order</th><th data-ko="체결가">Fill price</th></tr></thead><tbody id="history"></tbody></table></div></section>
+</div>
+<footer data-ko="시세 제공: 야후 파이낸스. 주식은 정규장 기준이고 코인은 24시간 거래됩니다. 모의 주문은 표시된 시세로 체결되며 수수료와 세금은 적용하지 않습니다.">Prices via Yahoo Finance. Stocks show regular-session quotes and crypto trades around the clock. Paper orders use the displayed price. Fees and taxes are omitted.</footer>
+</div>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
